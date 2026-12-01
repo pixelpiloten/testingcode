@@ -7,4 +7,4 @@ Parse 10 of the latest news in the `https://www.wired.com/feed/category/security
 * Index
 * Title
 * Description
-* Link to articles
+* Link to article
