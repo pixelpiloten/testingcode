@@ -1,0 +1,8 @@
+[package]
+name = "rusttest"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+feed-rs = "3.1.0"
+reqwest = { version = "0.13.5", features = ["blocking", "rustls"] }
