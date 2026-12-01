@@ -35,7 +35,6 @@ fn main() -> Result<(), Box<dyn Error>> {
             println!("Title: {}", title);
             println!("Description: {}", description);
             println!("Link: {}", link);
-            
         }
         else {
             break;
