@@ -45,33 +45,41 @@ void parseXML() {
 
         // Iterate through RSS items.
         for (xmlNode *item = channel->children; item; item = item->next) {
-
-            xmlChar *title = NULL;
-            xmlChar *description = NULL;
-            xmlChar *link = NULL;
-
-            // Extract article fields.
-            for (xmlNode *field = item->children; field; field = field->next) {
-                if (xmlStrcmp(field->name, BAD_CAST "title") == 0)
-                    title = xmlNodeGetContent(field);
-                else if (xmlStrcmp(field->name, BAD_CAST "description") == 0)
-                    description = xmlNodeGetContent(field);
-                else if (xmlStrcmp(field->name, BAD_CAST "link") == 0)
-                    link = xmlNodeGetContent(field);
+            // Skip anything that isn't an item element.
+            if (item->type != XML_ELEMENT_NODE ||
+                xmlStrcmp(item->name, BAD_CAST "item") != 0) {
+                continue;
             }
+            // Only print the 10 latest articles.
+            if (counter <= 10) {
+                xmlChar *title = NULL;
+                xmlChar *description = NULL;
+                xmlChar *link = NULL;
 
-            // Print article.
-            printf("Item: %d\n", counter);
-            printf("Title: %s\n", title ? (char *)title : "");
-            printf("Description: %s\n", description ? (char *)description : "");
-            printf("Link: %s\n\n", link ? (char *)link : "");
+                // Extract article fields.
+                for (xmlNode *field = item->children; field; field = field->next) {
+                    if (xmlStrcmp(field->name, BAD_CAST "title") == 0)
+                        title = xmlNodeGetContent(field);
+                    else if (xmlStrcmp(field->name, BAD_CAST "description") == 0)
+                        description = xmlNodeGetContent(field);
+                    else if (xmlStrcmp(field->name, BAD_CAST "link") == 0)
+                        link = xmlNodeGetContent(field);
+                }
 
-            // Free allocated strings.
-            xmlFree(title);
-            xmlFree(description);
-            xmlFree(link);
+                // Print article.
+                printf("Item: %d\n", counter);
+                printf("Title: %s\n", title ? (char *)title : "");
+                printf("Description: %s\n", description ? (char *)description : "");
+                printf("Link: %s\n\n", link ? (char *)link : "");
+
+                // Free allocated strings.
+                xmlFree(title);
+                xmlFree(description);
+                xmlFree(link);
+            }
+            counter++;
         }
-        counter++;
+
     }
 
     // Cleanup.
