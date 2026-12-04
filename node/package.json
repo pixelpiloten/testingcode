@@ -1,0 +1,19 @@
+{
+  "name": "rssparser",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "rss": "node index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1"
+  }
+}
